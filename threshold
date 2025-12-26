@@ -1,0 +1,22 @@
+#python code
+import cv2
+import os
+
+img = cv2.imread("nature-fcp.png")#img-name with filetype
+
+if img is None:
+    print("Error: Image not found")
+    exit()
+
+grayImg = cv2.cvtColor(img, cv2.COLOR_BGR2GRAY)
+
+_, thresholdImg = cv2.threshold(grayImg, 180, 255, cv2.THRESH_BINARY)
+
+# SHOW image
+cv2.imshow("Threshold Image", thresholdImg)
+
+# SAVE image
+cv2.imwrite("threshold_output.png", thresholdImg)
+
+cv2.waitKey(0)          # REQUIRED
+cv2.destroyAllWindows() # REQUIRED
